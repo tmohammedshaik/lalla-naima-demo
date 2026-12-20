@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Lala Naima</title>
+    <!-- LOT 5, INSTALLABLE (17/12/2026). Le manifeste et les icones rendent
+         l'appli installable sur l'ecran d'accueil (Android : bouton Installer ;
+         iPhone : Partager, puis Sur l'ecran d'accueil, aide dans l'appli).
+         use-credentials : le site de demonstration est derriere un mot de passe,
+         sans lui le navigateur n'obtiendrait pas le manifeste. -->
+    <link rel="manifest" href="/lalla-naima-demo/manifest.webmanifest" crossorigin="use-credentials" />
+    <meta name="theme-color" content="#2160A6" />
+    <link rel="apple-touch-icon" href="/lalla-naima-demo/icones/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lala Naima" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Coins squircle (courbe continue) sur les formes marquees data-forme par le socle. */
+      @supports (corner-shape: squircle) { [data-forme="squircle"] { corner-shape: squircle; } }
+    </style>
+  <link rel="icon" href="/lalla-naima-demo/favicon.ico"/></head>
+
+  <body>
+    <noscript>
+      Active JavaScript pour utiliser Lala Naima.
+    </noscript>
+    <div id="root"></div>
+  <script src="/lalla-naima-demo/_expo/static/js/web/entry-f9831c8adcc26681d061ff23fe7507a7.js" defer></script>
+</body>
+</html>
