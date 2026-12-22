@@ -1,46 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head><meta name="robots" content="noindex, nofollow">
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
-    <title>Lala Naima</title>
-    <!-- LOT 5, INSTALLABLE (17/12/2026). Le manifeste et les icones rendent
-         l'appli installable sur l'ecran d'accueil (Android : bouton Installer ;
-         iPhone : Partager, puis Sur l'ecran d'accueil, aide dans l'appli).
-         use-credentials : le site de demonstration est derriere un mot de passe,
-         sans lui le navigateur n'obtiendrait pas le manifeste. -->
-    <link rel="manifest" href="/lalla-naima-demo/manifest.webmanifest" crossorigin="use-credentials" />
-    <meta name="theme-color" content="#2160A6" />
-    <link rel="apple-touch-icon" href="/lalla-naima-demo/icones/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Lala Naima" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      html,
-      body {
-        height: 100%;
-      }
-      body {
-        overflow: hidden;
-      }
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-      /* Coins squircle (courbe continue) sur les formes marquees data-forme par le socle. */
-      @supports (corner-shape: squircle) { [data-forme="squircle"] { corner-shape: squircle; } }
-    </style>
-  <link rel="icon" href="/lalla-naima-demo/favicon.ico"/></head>
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Femme de ménage à Marrakech dès 250 DH | Lala Naima</title>
+<meta name="description" content="Ménage à domicile à Marrakech dès 250 DH. Tu choisis la personne, tu vois le prix avant, tu paies en espèces. Maison, riad, Airbnb. Réserve en ligne.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lala Naima">
+<meta property="og:title" content="Femme de ménage à Marrakech dès 250 DH | Lala Naima"><meta property="og:description" content="Ménage à domicile à Marrakech dès 250 DH. Tu choisis la personne, tu vois le prix avant, tu paies en espèces. Maison, riad, Airbnb. Réserve en ligne.">
+<meta property="og:url" content="https://lallanaima.com/"><meta property="og:locale" content="fr_MA">
+<meta property="og:image" content="https://lallanaima.com/s/images/partage.jpg">
+<meta name="theme-color" content="#F1F6FB">
+<link rel="icon" href="/lalla-naima-demo/s/images/logo.webp" type="image/webp">
 
-  <body>
-    <noscript>
-      Active JavaScript pour utiliser Lala Naima.
-    </noscript>
-    <div id="root"></div>
-  <script src="/lalla-naima-demo/_expo/static/js/web/entry-f9831c8adcc26681d061ff23fe7507a7.js" defer></script>
+<link rel="preload" href="/lalla-naima-demo/s/polices/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="/lalla-naima-demo/s/images/film/m-01.webp" media="(max-width: 899px)">
+<link rel="stylesheet" href="/lalla-naima-demo/s/style.css?v=214ea51a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Lala Naima","serviceType":"Lala Naima, ménage et jardinage à domicile à Marrakech.","areaServed":{"@type":"City","name":"Marrakech"},"provider":{"@type":"Organization","name":"Lala Naima","url":"https://lallanaima.com","logo":"https://lallanaima.com/icones/icone-512.png"},"offers":[{"@type":"Offer","name":"Ménage Standard","price":"250","priceCurrency":"MAD"},{"@type":"Offer","name":"Grand ménage","price":"450","priceCurrency":"MAD"},{"@type":"Offer","name":"Tonte","price":"350","priceCurrency":"MAD"},{"@type":"Offer","name":"Entretien complet","price":"450","priceCurrency":"MAD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle femme de ménage vient chez moi ?","acceptedAnswer":{"@type":"Answer","text":"Celle que tu choisis, parmi celles qui sont libres. Tu vois son prénom avant de réserver, et tu peux redemander la même."}},{"@type":"Question","name":"Je paie quand ?","acceptedAnswer":{"@type":"Answer","text":"Le jour même, en espèces, à ton intervenante. Rien n’est débité quand tu réserves."}},{"@type":"Question","name":"Le prix peut-il changer ?","acceptedAnswer":{"@type":"Answer","text":"Non, tu paies celui que tu as vu en réservant. Et si tu ajoutes un produit ou un service, son prix s’affiche avant que tu acceptes."}},{"@type":"Question","name":"Et si mon logement est grand ?","acceptedAnswer":{"@type":"Answer","text":"Ménage Standard, de 300 à 499 m² : 100 DH de plus, ou deux intervenantes pour 500 DH ; dès 500 m², elles viennent à deux d’office, pour 500 DH. Le Grand ménage en comprend déjà deux, pour 450 DH."}},{"@type":"Question","name":"Je peux réserver pour aujourd’hui ?","acceptedAnswer":{"@type":"Answer","text":"Oui, jusqu’à 2 h avant le début du créneau, si une intervenante est libre. Le dernier créneau commence à 15 h."}},{"@type":"Question","name":"Et si je change d’avis ?","acceptedAnswer":{"@type":"Answer","text":"Annule dans l’appli, c’est gratuit jusqu’à 24 h avant. Après, écris-nous."}},{"@type":"Question","name":"Il me faut des produits de ménage ?","acceptedAnswer":{"@type":"Answer","text":"Non. Si tu n’en as pas, dis-le en réservant et on les apporte."}},{"@type":"Question","name":"Et si personne ne vient ?","acceptedAnswer":{"@type":"Answer","text":"Si ton intervenante a un empêchement, on te prévient dans l’appli. Une autre la remplace, ou on te rappelle pour organiser la suite."}},{"@type":"Question","name":"Et si quelque chose est abîmé ?","acceptedAnswer":{"@type":"Answer","text":"Signale-le dans l’appli. On regarde ce qui s’est passé avec l’intervenante et on te répond."}},{"@type":"Question","name":"Faut-il installer quelque chose ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tout se passe ici, dans ton navigateur, sur téléphone comme sur ordinateur. Tu crées ton compte et tu réserves."}},{"@type":"Question","name":"Vous faites le ménage Airbnb à Marrakech ?","acceptedAnswer":{"@type":"Answer","text":"Oui, partout où tu gères des séjours à Marrakech : appartement, riad, conciergerie Airbnb. Chaque logement garde ses clés et ses consignes dans l’appli."}}]}]}</script>
+<script src="/lalla-naima-demo/s/site.js?v=2b442759" defer></script>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="verre barre-haut">
+<a class="marque" href="/lalla-naima-demo/"><img src="/lalla-naima-demo/s/images/logo.webp" width="32" height="32" alt="">Lala Naima</a>
+<nav class="menu" aria-label="Menu"><a href="/lalla-naima-demo/#prix">Prix</a><a href="/lalla-naima-demo/notre-histoire/">Notre histoire</a><a href="/lalla-naima-demo/connexion">Se connecter</a></nav>
+<nav class="langues" aria-label="Langue"><a href="/lalla-naima-demo/" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a><a href="/lalla-naima-demo/en/" lang="en" hreflang="en" aria-label="English">EN</a><a href="/lalla-naima-demo/ar/" lang="ar" hreflang="ar" aria-label="العربية">ع</a></nav>
+</div></header>
+
+<main id="contenu">
+<section class="hero" id="hero"><div class="scene">
+<picture class="affiche"><source media="(min-width: 900px)" srcset="/lalla-naima-demo/s/images/film/l-01.webp"><img src="/lalla-naima-demo/s/images/film/m-01.webp" width="540" height="960" alt="" fetchpriority="high"></picture>
+<canvas id="film" data-n="40" data-base="/lalla-naima-demo/s/images/film/" aria-hidden="true"></canvas>
+<div class="mots verre">
+<h1>Ménage à domicile et jardinage à Marrakech</h1>
+<p class="titre"><span class="tourne"><b>Ta maison</b><b aria-hidden="true">Ton riad</b><b aria-hidden="true">Ta location</b></span> <span>propre.</span><br>Sans frotter.</p>
+<p class="chapo">Tu choisis qui vient et quand. Environ 3&nbsp;h pour 250&nbsp;DH, à régler en espèces le jour même.</p>
+<div class="magasins">
+<a class="bouton" href="/lalla-naima-demo/demo">Réserver mon ménage</a>
+<a class="lien" href="/lalla-naima-demo/connexion">Se connecter</a>
+</div>
+<p class="note">Rien à installer. Rien à payer au moment de réserver.</p>
+</div>
+<p class="defiler" aria-hidden="true">Fais défiler, on nettoie</p>
+</div></section>
+
+<div class="suite" id="suite">
+<svg class="fil" aria-hidden="true"><path class="sillage"/><path class="trait"/></svg><i class="goutte" aria-hidden="true"></i>
+
+<section id="pour"><div class="cadre">
+<h2>Une maison ou dix logements</h2>
+<div class="choix-public verre" role="radiogroup" aria-label="Une maison ou dix logements">
+<label><input type="radio" name="public" value="moi" checked><span>Chez moi</span></label>
+<label><input type="radio" name="public" value="pro"><span>Mes locations</span></label>
+</div>
+<div class="volet moi"><h3>Chez toi, c’est toi qui décides</h3><ul class="atouts"><li class="verre"><h4>Tu sais qui entre</h4><p>Tu choisis la personne et tu vois son prénom avant de réserver.</p></li><li class="verre"><h4>Des invités ce soir&nbsp;?</h4><p>Réserve pour aujourd’hui, jusqu’à 2&nbsp;h avant, si une intervenante est libre.</p></li><li class="verre"><h4>Prix annoncé, prix payé</h4><p>Il s’affiche avant de réserver. Après, il ne bouge plus.</p></li></ul></div>
+<div class="volet pro"><h3>Ménage Airbnb et riads à Marrakech</h3><ul class="atouts"><li class="verre"><h4>Dix logements, un seul écran</h4><p>Chacun garde ses clés et ses consignes. Tu ne réexpliques rien.</p></li><li class="verre"><h4>Un voyageur ce soir&nbsp;?</h4><p>Réserve pour aujourd’hui, jusqu’à 2&nbsp;h avant, si une intervenante est libre.</p></li><li class="verre"><h4>Pas besoin d’être sur place</h4><p>Tu suis son arrivée dans l’appli, même depuis l’autre bout du monde.</p></li></ul>
+<ol class="schema">
+<li><span class="noeud" dir="ltr"><i class="airbnb"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.001 18.275c-1.353-1.697-2.148-3.184-2.413-4.457-.263-1.027-.16-1.848.291-2.465.477-.71 1.188-1.056 2.121-1.056s1.643.345 2.12 1.063c.446.61.558 1.432.286 2.465-.291 1.298-1.085 2.785-2.412 4.458zm9.601 1.14c-.185 1.246-1.034 2.28-2.2 2.783-2.253.98-4.483-.583-6.392-2.704 3.157-3.951 3.74-7.028 2.385-9.018-.795-1.14-1.933-1.695-3.394-1.695-2.944 0-4.563 2.49-3.927 5.382.37 1.565 1.352 3.343 2.917 5.332-.98 1.085-1.91 1.856-2.732 2.333-.636.344-1.245.558-1.828.609-2.679.399-4.778-2.2-3.825-4.88.132-.345.395-.98.845-1.961l.025-.053c1.464-3.178 3.242-6.79 5.285-10.795l.053-.132.58-1.116c.45-.822.635-1.19 1.351-1.643.346-.21.77-.315 1.246-.315.954 0 1.698.558 2.016 1.007.158.239.345.557.582.953l.558 1.089.08.159c2.041 4.004 3.821 7.608 5.279 10.794l.026.025.533 1.22.318.764c.243.613.294 1.222.213 1.858zm1.22-2.39c-.186-.583-.505-1.271-.9-2.094v-.03c-1.889-4.006-3.642-7.608-5.307-10.844l-.111-.163C15.317 1.461 14.468 0 12.001 0c-2.44 0-3.476 1.695-4.535 3.898l-.081.16c-1.669 3.236-3.421 6.843-5.303 10.847v.053l-.559 1.22c-.21.504-.317.768-.345.847C-.172 20.74 2.611 24 5.98 24c.027 0 .132 0 .265-.027h.372c1.75-.213 3.554-1.325 5.384-3.317 1.829 1.989 3.635 3.104 5.382 3.317h.372c.133.027.239.027.265.027 3.37.003 6.152-3.261 4.802-6.975z"/></svg></i><i class="booking"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M24 0H0v24h24ZM8.575 6.563h2.658c2.108 0 3.473 1.15 3.473 2.898 0 1.15-.575 1.82-.91 2.108l-.287.263.335.192c.815.479 1.318 1.389 1.318 2.395 0 1.988-1.51 3.257-3.857 3.257H7.449V7.713c0-.623.503-1.126 1.126-1.15zm1.7 1.868c-.479.024-.694.264-.694.79v1.893h1.676c.958 0 1.294-.743 1.294-1.365 0-.815-.503-1.318-1.318-1.318zm-.096 4.36c-.407.071-.598.31-.598.79v2.251h1.868c.934 0 1.509-.55 1.509-1.533 0-.934-.599-1.509-1.51-1.509zm7.737 2.394c.743 0 1.341.599 1.341 1.342a1.34 1.34 0 0 1-1.341 1.341 1.355 1.355 0 0 1-1.341-1.341c0-.743.598-1.342 1.34-1.342z"/></svg></i></span>Ton voyageur part</li>
+<li class="nous"><span class="noeud"><img src="/lalla-naima-demo/s/images/logo.webp" width="44" height="44" alt=""></span>Lala Naima nettoie</li>
+<li><span class="noeud pret"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Le suivant arrive</li>
+</ol>
+<p class="doux">Propriétaire ou conciergerie Airbnb à Marrakech&nbsp;: entre deux séjours, réserve le ménage du bon logement dans l’appli.</p></div>
+</div></section>
+
+<section id="prix"><div class="cadre">
+<h2>Ménage à Marrakech, prix affiché d’avance</h2><p class="doux">Le total s’affiche avant de réserver. C’est celui que tu paies, pas un dirham de plus.</p>
+<dl class="menages"><div class="verre"><dt>Ménage Standard</dt><dd class="prix"><bdi dir="ltr">250&nbsp;DH</bdi></dd><dd class="detail">Une personne, environ 3&nbsp;h. Sols, cuisine, salles de bain, chambres, poubelles et linge.</dd></div><div class="verre"><dt>Grand ménage</dt><dd class="prix"><bdi dir="ltr">450&nbsp;DH</bdi></dd><dd class="detail">Deux intervenantes pour le logement entier. Tout le Standard, plus les vitres et les murs.</dd></div></dl>
+<h3>Jardinage</h3>
+<dl class="jardin verre"><div><dt>Tonte</dt><dd class="prix"><bdi dir="ltr">350&nbsp;DH</bdi></dd><dd class="detail">Tonte, ramassage et évacuation des déchets.</dd></div><div><dt>Entretien complet</dt><dd class="prix"><bdi dir="ltr">450&nbsp;DH</bdi></dd><dd class="detail">Tonte, taille des haies, désherbage et évacuation.</dd></div><div><dt>Gros travaux</dt><dd class="prix">Sur devis</dd><dd class="detail">Rien n’est facturé tant que tu n’as pas accepté le prix.</dd></div></dl>
+<p class="carnet verre">Tu réserves souvent&nbsp;? Le carnet de 11 ménages Standard coûte 2&nbsp;400&nbsp;DH, soit 218&nbsp;DH le ménage. Il n’expire pas.</p>
+<p class="note">Logement de 300&nbsp;m² ou plus&nbsp;? Le supplément s’affiche avant de valider. Le détail est dans les questions plus bas.</p>
+</div></section>
+
+<section id="etapes"><div class="cadre">
+<h2>Trois gestes. On fait le reste.</h2>
+<div class="demo" data-pas="0"><div class="colle">
+<div class="tel-cadre"><div class="tel"><div class="vitre"><p class="barre-tel" dir="ltr" aria-hidden="true"><b>9:41</b><i></i></p>
+<div class="vue"><img src="/lalla-naima-demo/s/images/reserver-fr.webp" width="600" height="1140" alt="L’écran Réserver de l’application : service, jour, créneau et total de 250 DH." loading="lazy" decoding="async"></div>
+<div class="vue trajet" data-reste="Encore {n} min environ" data-arrivee="Elle est arrivée" data-suite="Le ménage va commencer."><svg class="plan" viewBox="0 0 358 208" role="img" aria-label="Exemple de trajet : une ligne bleue avance jusqu’à la maison." data-sens="ltr">
+<rect width="358" height="208" fill="#E9EDF2"/>
+<g fill="none">
+<path d="M0 172H358M0 120H358M64 72H358M148 120V208M236 72V172" stroke="#fff" stroke-width="14"/><path d="M64 0V208M326 72V208M236 172L284 208M0 44L64 72" stroke="#fff" stroke-width="8"/>
+<rect x="155" y="127" width="74" height="38" rx="8" fill="#E6F1EA"/>
+<path d="M-12 172L136 172A12 12 0 0 0 148 160L148 132A12 12 0 0 1 160 120L224 120A12 12 0 0 0 236 108L236 84A12 12 0 0 1 248 72L300 72" stroke="#C3D9EE" stroke-width="5" stroke-linecap="round"/>
+<path id="fait" d="M-12 172L136 172A12 12 0 0 0 148 160L148 132A12 12 0 0 1 160 120L224 120A12 12 0 0 0 236 108L236 84A12 12 0 0 1 248 72L300 72" stroke="#1660A9" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="50 200"/>
+<path d="M300 44V67" stroke="#0F2438" stroke-width="2"/><circle cx="300" cy="72" r="5" fill="#fff" stroke="#0F2438" stroke-width="2"/>
+</g>
+<g transform="translate(300 28)"><rect x="-16" y="-16" width="32" height="32" rx="8" fill="#0F2438"/><path d="M-7 7V-1L0-7L7-1V7H2V2H-2V7Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></g>
+<g id="elle" transform="translate(153.4 122)"><circle r="13" fill="#fff"/><circle r="10" fill="#1660A9"/><circle r="4" fill="#fff"/></g>
+</svg>
+<div class="etat"><p class="h3" id="etat">Elle est en route</p><p id="reste">Encore 8&nbsp;min environ</p></div></div>
+<div class="vue"><img src="/lalla-naima-demo/s/images/biens-fr.webp" width="600" height="1140" alt="L’écran Mes logements de l’application." loading="lazy" decoding="async"></div>
+<i class="touche" aria-hidden="true"></i><i class="reflet" aria-hidden="true"></i>
+</div>
+<p class="puce verre p0" aria-hidden="true">250&nbsp;DH, prix fixe</p><p class="puce verre p1" aria-hidden="true">Mercredi, 9&nbsp;h</p><p class="puce verre p2" aria-hidden="true">Elle est en route</p>
+</div></div>
+<ol class="pas"><li class="verre"><h3>Tu réserves</h3><p>Ton logement, ton créneau, la personne. Le prix s’affiche avant de valider.</p></li><li class="verre"><h3>Tu suis son arrivée</h3><p>Elle part, son trajet avance jusque chez toi. Fini d’attendre à la fenêtre.</p></li><li class="verre"><h3>Tu recommences</h3><p>Reprends la même réservation en un geste. Ton logement est déjà enregistré.</p></li></ol>
+</div></div>
+<p class="note centre">Exemple. Trajet estimé d’après son heure de départ, sans GPS.</p>
+</div></section>
+
+<section id="plus"><div class="cadre">
+<h2>On y a pensé avant toi</h2>
+<ul class="atouts"><li class="verre"><p class="h3">Rien sous l’évier&nbsp;?</p><p>Dis-le en réservant&nbsp;: on arrive avec les produits.</p></li><li class="verre"><p class="h3">Tu veux la même personne&nbsp;?</p><p>Redemande-la pour la prochaine fois. Si elle accepte, elle revient.</p></li><li class="verre"><p class="h3">Comme la dernière fois&nbsp;?</p><p>Un geste, et ta réservation est refaite. Rien à ressaisir.</p></li><li class="verre"><p class="h3">Un imprévu&nbsp;?</p><p>Annule gratuitement, jusqu’à 24&nbsp;h avant.</p></li><li class="verre"><p class="h3">Moins cher en carnet</p><p>11 ménages réglés en une fois. Utilise-les quand tu veux, ils n’expirent pas.</p></li><li class="verre"><p class="h3">Les clés chez la voisine&nbsp;?</p><p>Écris-le une fois. L’appli garde clés et consignes pour chaque logement.</p></li></ul>
+</div></section>
+
+<section id="avant"><div class="cadre">
+<h2>Avant. Après.</h2><p class="doux">Fais glisser et regarde la pièce changer.</p>
+<div class="pieces">
+<div class="onglets verre" role="radiogroup" aria-label="Avant. Après."><label><input type="radio" name="piece" value="0" checked><span>Salon</span></label><label><input type="radio" name="piece" value="1"><span>Cuisine</span></label><label><input type="radio" name="piece" value="2"><span>Salle de bain</span></label><label><input type="radio" name="piece" value="3"><span>Jardin</span></label></div>
+<figure class="compare c0" dir="ltr">
+<img src="/lalla-naima-demo/s/images/salon-apres.webp" width="1200" height="900" alt="Salon, Après" loading="lazy" decoding="async">
+<div class="dessus"><img src="/lalla-naima-demo/s/images/salon-avant.webp" width="1200" height="900" alt="Salon, Avant" loading="lazy" decoding="async"></div>
+<i class="poignee" aria-hidden="true"></i>
+<span class="etiq a verre" aria-hidden="true">Avant</span><span class="etiq b verre" aria-hidden="true">Après</span>
+<input type="range" min="0" max="100" value="55" aria-label="Salon : Avant ou après">
+</figure>
+<figure class="compare c1" dir="ltr">
+<img src="/lalla-naima-demo/s/images/cuisine-apres.webp" width="1200" height="900" alt="Cuisine, Après" loading="lazy" decoding="async">
+<div class="dessus"><img src="/lalla-naima-demo/s/images/cuisine-avant.webp" width="1200" height="900" alt="Cuisine, Avant" loading="lazy" decoding="async"></div>
+<i class="poignee" aria-hidden="true"></i>
+<span class="etiq a verre" aria-hidden="true">Avant</span><span class="etiq b verre" aria-hidden="true">Après</span>
+<input type="range" min="0" max="100" value="55" aria-label="Cuisine : Avant ou après">
+</figure>
+<figure class="compare c2" dir="ltr">
+<img src="/lalla-naima-demo/s/images/bain-apres.webp" width="1200" height="900" alt="Salle de bain, Après" loading="lazy" decoding="async">
+<div class="dessus"><img src="/lalla-naima-demo/s/images/bain-avant.webp" width="1200" height="900" alt="Salle de bain, Avant" loading="lazy" decoding="async"></div>
+<i class="poignee" aria-hidden="true"></i>
+<span class="etiq a verre" aria-hidden="true">Avant</span><span class="etiq b verre" aria-hidden="true">Après</span>
+<input type="range" min="0" max="100" value="55" aria-label="Salle de bain : Avant ou après">
+</figure>
+<figure class="compare c3" dir="ltr">
+<img src="/lalla-naima-demo/s/images/jardin-apres.webp" width="1200" height="900" alt="Jardin, Après" loading="lazy" decoding="async">
+<div class="dessus"><img src="/lalla-naima-demo/s/images/jardin-avant.webp" width="1200" height="900" alt="Jardin, Avant" loading="lazy" decoding="async"></div>
+<i class="poignee" aria-hidden="true"></i>
+<span class="etiq a verre" aria-hidden="true">Avant</span><span class="etiq b verre" aria-hidden="true">Après</span>
+<input type="range" min="0" max="100" value="55" aria-label="Jardin : Avant ou après">
+</figure>
+</div>
+<p class="note">Images créées par IA, pour illustrer. Entretien de piscine&nbsp;: bientôt.</p>
+</div></section>
+
+<section id="langue"><div class="cadre deux">
+<div><h2>Chacun écrit dans sa langue</h2><p class="doux">Tu écris en français, elle lit en arabe. Active la traduction en haut de la conversation. Elle marche en français, en anglais et en arabe.</p></div>
+<div class="messages verre"><div class="message fin"><p class="note">Toi</p>
+<p class="bulle" lang="fr" dir="ltr">Les clés sont chez la voisine du 2e.</p></div><div class="message debut"><p class="note">Ce qu’elle lit</p>
+<p class="bulle" lang="ar" dir="rtl">المفاتيح عند الجارة في الطابق الثاني.</p><p class="note">Traduit automatiquement</p></div></div>
+</div></section>
+
+<section id="metier"><div class="cadre"><div class="nuit">
+<h2>Un métier dur. On le respecte.</h2><p>Au Maroc, « Lala » se dit à une femme qu’on respecte. Naima, la mère du fondateur, a été femme de ménage. On a mis ce mot devant son prénom, et devant ce métier.</p>
+<p><a class="lien" href="/lalla-naima-demo/notre-histoire/">Lire notre histoire</a></p>
+</div></div></section>
+
+
+<section id="questions"><div class="cadre">
+<h2>Questions fréquentes</h2>
+<div class="faq verre"><details><summary>Quelle femme de ménage vient chez moi&nbsp;?</summary><p>Celle que tu choisis, parmi celles qui sont libres. Tu vois son prénom avant de réserver, et tu peux redemander la même.</p></details>
+<details><summary>Je paie quand&nbsp;?</summary><p>Le jour même, en espèces, à ton intervenante. Rien n’est débité quand tu réserves.</p></details>
+<details><summary>Le prix peut-il changer&nbsp;?</summary><p>Non, tu paies celui que tu as vu en réservant. Et si tu ajoutes un produit ou un service, son prix s’affiche avant que tu acceptes.</p></details>
+<details><summary>Et si mon logement est grand&nbsp;?</summary><p>Ménage Standard, de 300 à 499&nbsp;m²&nbsp;: 100&nbsp;DH de plus, ou deux intervenantes pour 500&nbsp;DH&nbsp;; dès 500&nbsp;m², elles viennent à deux d’office, pour 500&nbsp;DH. Le Grand ménage en comprend déjà deux, pour 450&nbsp;DH.</p></details>
+<details><summary>Je peux réserver pour aujourd’hui&nbsp;?</summary><p>Oui, jusqu’à 2&nbsp;h avant le début du créneau, si une intervenante est libre. Le dernier créneau commence à 15&nbsp;h.</p></details>
+<details><summary>Et si je change d’avis&nbsp;?</summary><p>Annule dans l’appli, c’est gratuit jusqu’à 24&nbsp;h avant. Après, écris-nous.</p></details>
+<details><summary>Il me faut des produits de ménage&nbsp;?</summary><p>Non. Si tu n’en as pas, dis-le en réservant et on les apporte.</p></details>
+<details><summary>Et si personne ne vient&nbsp;?</summary><p>Si ton intervenante a un empêchement, on te prévient dans l’appli. Une autre la remplace, ou on te rappelle pour organiser la suite.</p></details>
+<details><summary>Et si quelque chose est abîmé&nbsp;?</summary><p>Signale-le dans l’appli. On regarde ce qui s’est passé avec l’intervenante et on te répond.</p></details>
+<details><summary>Faut-il installer quelque chose&nbsp;?</summary><p>Non. Tout se passe ici, dans ton navigateur, sur téléphone comme sur ordinateur. Tu crées ton compte et tu réserves.</p></details>
+<details><summary>Vous faites le ménage Airbnb à Marrakech&nbsp;?</summary><p>Oui, partout où tu gères des séjours à Marrakech&nbsp;: appartement, riad, conciergerie Airbnb. Chaque logement garde ses clés et ses consignes dans l’appli.</p></details></div>
+</div></section>
+
+<section class="final" id="fin"><div class="cadre">
+<img class="balai" id="balai" src="/lalla-naima-demo/s/images/balai.webp" width="240" height="960" alt="" loading="lazy">
+<h2>Voilà. Tout est propre.</h2><p class="chapo">Il ne reste plus que chez toi.</p>
+<div class="magasins">
+<a class="bouton" href="/lalla-naima-demo/demo">Réserver mon ménage</a>
+<a class="lien" href="/lalla-naima-demo/connexion">Se connecter</a>
+</div>
+<p class="note">Annulation gratuite jusqu’à 24&nbsp;h avant.</p>
+</div></section>
+</div>
+</main>
+<footer><div class="cadre">
+<p>Lala Naima, ménage et jardinage à domicile à Marrakech.</p>
+<nav><a href="/lalla-naima-demo/notre-histoire/">Notre histoire</a><a href="/lalla-naima-demo/demo">Conditions</a><a href="/lalla-naima-demo/demo">Confidentialité</a></nav>
+</div></footer>
+<div class="barre verre" id="barre"><a class="bouton" href="/lalla-naima-demo/demo">Réserver mon ménage</a></div>
 </body>
 </html>

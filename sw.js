@@ -7,16 +7,23 @@ self.addEventListener('push', (evenement) => {
     body: d.corps || '',
     icon: '/icones/icone-192.png',
     badge: '/icones/icone-192.png',
-    data: { url: d.url || '/' },
+    data: { url: d.url || '/connexion' },
   }));
 });
 
 self.addEventListener('notificationclick', (evenement) => {
   evenement.notification.close();
-  const cible = evenement.notification.data && evenement.notification.data.url || '/';
+  // Toujours chez nous : une adresse exterieure retombe sur l'entree.
+  const voulue = new URL((evenement.notification.data && evenement.notification.data.url) || '/connexion', self.location.origin);
+  const cible = voulue.origin === self.location.origin ? voulue.href : self.location.origin + '/connexion';
   evenement.waitUntil((async () => {
     const fenetres = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const f of fenetres) if ('focus' in f) return f.focus();
+    for (const f of fenetres) {
+      if (!('focus' in f)) continue;
+      await f.focus();
+      // Une page que ce service ne pilote pas encore refuse d'etre deplacee.
+      try { return await f.navigate(cible); } catch (e) { return f; }
+    }
     return self.clients.openWindow(cible);
   })());
 });

@@ -1,0 +1,335 @@
+/* Vitrine Lala Naima. Palette et polices de l'application, rien de plus.
+   Tout est en proprietes logiques : l'arabe se retourne sans une ligne a part.
+   Le trait bleu raconte trois moments : a venir (choix), en route, arrive. */
+@font-face { font-family: Inter; font-weight: 400; src: url(polices/inter-400.woff) format("woff"); font-display: swap }
+@font-face { font-family: Inter; font-weight: 500; src: url(polices/inter-500.woff) format("woff"); font-display: swap }
+@font-face { font-family: Inter; font-weight: 600; src: url(polices/inter-600.woff) format("woff"); font-display: swap }
+@font-face { font-family: Inter; font-weight: 700; src: url(polices/inter-700.woff) format("woff"); font-display: swap }
+@font-face { font-family: Plex; font-weight: 400; src: url(polices/plex-400.woff) format("woff"); font-display: swap }
+@font-face { font-family: Plex; font-weight: 600; src: url(polices/plex-600.woff) format("woff"); font-display: swap }
+@font-face { font-family: Plex; font-weight: 700; src: url(polices/plex-700.woff) format("woff"); font-display: swap }
+
+/* VERSION 2 (22/12/2026). Verre liquide : des panneaux translucides poses sur un
+   fond clair qui bouge a peine. Un trait bleu descend toute la page et la
+   « nettoie » ; au bout, c'est un balai. Tout en proprietes logiques. */
+:root {
+  --fond: #F1F6FB; --encre: #0F2438; --encre2: #47617A; --bleu: #1660A9; --appui: #0E4A85;
+  --pale: #C3D9EE; --nuit: #0B2F55; --bord: rgba(15, 36, 56, .12);
+  --section: 64px; --police: Inter, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-padding-block: 88px 96px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 16px/24px var(--police); text-align: start; overflow-x: clip }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; padding: 0 }
+ol, ul { list-style: none }
+img, svg, canvas { display: block; max-width: 100% }
+a { color: inherit }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; border-radius: 6px }
+
+/* Le fond : trois nappes de couleur tres douces, pour que le verre ait quelque chose a boire. */
+.fond { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
+.fond i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: .55; animation: derive 26s ease-in-out infinite alternate }
+.fond i:nth-child(1) { background: #BFE3F7; inset-block-start: -25vmax; inset-inline-start: -20vmax }
+.fond i:nth-child(2) { background: #F7E8D3; inset-block-start: 30vh; inset-inline-end: -35vmax; animation-delay: -9s }
+.fond i:nth-child(3) { background: #A9CDF0; inset-block-end: -30vmax; inset-inline-start: 10vw; animation-delay: -17s }
+@keyframes derive { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12) } }
+
+.verre {
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .8); border-radius: 24px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(15, 36, 56, .06), 0 14px 34px rgba(15, 36, 56, .10);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .verre { background: rgba(255, 255, 255, .93) } }
+
+.cadre { padding-inline: 16px; max-width: 592px; margin-inline: auto }
+section { padding-block: var(--section) }
+h2 { font-size: 30px; line-height: 35px; font-weight: 700; letter-spacing: -.9px; text-wrap: balance }
+h3, .h3 { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.4px }
+h4 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.3px }
+.note { font-size: 14px; line-height: 20px; color: var(--encre2) }
+.doux { color: var(--encre2) }
+h2 + .doux { margin-block-start: 10px }
+.centre { text-align: center }
+.saut { position: absolute; inset-inline-start: 16px; inset-block-start: -80px; background: #fff; padding: 12px 16px; z-index: 9 }
+.saut:focus { inset-block-start: 8px }
+
+.entete { position: fixed; inset-block-start: 8px; inset-inline: 8px; z-index: 5 }
+.barre-haut { display: flex; align-items: center; gap: 4px; min-height: 52px; padding-inline: 10px 2px; border-radius: 26px; max-width: 1136px; margin-inline: auto }
+.marque { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; min-height: 44px; margin-inline-end: auto; white-space: nowrap }
+.marque img { border-radius: 9px }
+.menu { display: none }
+.langues { display: flex }
+.langues a, .menu a { display: grid; place-items: center; min-width: 44px; height: 44px; font-size: 15px; font-weight: 500; color: var(--encre2); text-decoration: none }
+.langues [aria-current] { color: var(--encre); font-weight: 700 }
+
+.bouton { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 20px; background: var(--bleu); color: #fff; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.3px; text-decoration: none; border-radius: 16px; transition: background-color .12s, transform .12s }
+.bouton:hover { background: var(--appui) }
+.bouton:active { transform: scale(.97) }
+.lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px }
+
+/* Les deux boutons d'installation. Celui du telephone du visiteur passe en bleu, devant. */
+.magasins { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px }
+.magasins .bouton { flex: 1 1 200px }
+.magasins .lien { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600 }
+
+/* OUVERTURE : une vitre pleine de mousse que le defilement nettoie. */
+.scene { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 76px 12px 16px; overflow: hidden }
+.js:not(.calme) .hero { height: 180svh; padding: 0 }
+.hero { padding: 0 }
+.js:not(.calme) .scene { position: sticky; inset-block-start: 0; height: 100svh }
+.affiche, .affiche img, #film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+#film { display: none }
+.pret #film { display: block }
+.mots { position: relative; padding: 20px 18px 16px; border-radius: 28px; max-width: 520px }
+h1 { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--bleu); letter-spacing: 0 }
+.titre { font-size: 38px; line-height: 41px; font-weight: 700; letter-spacing: -1.4px; margin-block: 6px 10px }
+.tourne { display: grid }
+.tourne b { grid-area: 1 / 1; color: var(--bleu); font-weight: 700; white-space: nowrap }
+.js:not(.calme) .tourne b { opacity: 0; animation: mot 9s infinite }
+.tourne b:nth-child(2) { animation-delay: 3s !important }
+.tourne b:nth-child(3) { animation-delay: 6s !important }
+.tourne b + b { opacity: 0 }
+/* Le mot arrive comme sous un coup de chiffon, et repart de l'autre cote. */
+@keyframes mot { 0% { opacity: 1; clip-path: inset(0 100% 0 0) } 5%, 30% { opacity: 1; clip-path: inset(0 0 0 0) } 33.3% { opacity: 1; clip-path: inset(0 0 0 100%) } 33.4%, 100% { opacity: 0 } }
+.chapo { font-size: 17px; line-height: 25px; color: var(--encre2) }
+.mots .magasins { margin-block: 16px 10px }
+.defiler { display: none }
+.pret .defiler { display: block; position: absolute; inset-block-start: 76px; inset-inline: 0; margin-inline: auto; width: fit-content; padding: 6px 14px; border-radius: 99px; background: rgba(15, 36, 56, .55); color: #fff; font-size: 13px; font-weight: 500; transition: opacity .3s }
+.parti .defiler { opacity: 0 }
+
+/* LE TRAIT BLEU. Il passe derriere les panneaux de verre et ressort entre les blocs. */
+.suite { position: relative }
+.fil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+.fil path { fill: none; stroke-linecap: round }
+.sillage { stroke: #fff; stroke-width: 20; opacity: .75 }
+.trait { stroke: var(--bleu); stroke-width: 5 }
+.goutte { display: none }
+.js .goutte { display: block; position: absolute; inset-block-start: 0; left: 0; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #fff; border: 5px solid var(--bleu); box-shadow: 0 3px 10px rgba(15, 36, 56, .25); will-change: transform }
+.suite section { position: relative }
+/* Avant le passage du trait, le bloc est terne et flou. Apres, il est net. */
+.js:not(.calme) .suite section > .cadre { transition: opacity .7s, filter .7s, transform .7s }
+.js:not(.calme) .suite section:not(.net) > .cadre { opacity: .3; filter: blur(5px) grayscale(1); transform: translateY(18px) }
+
+/* DEUX PUBLICS */
+.choix-public, .onglets { display: inline-flex; padding: 4px; border-radius: 99px; margin-block: 20px 4px; max-width: 100% }
+.choix-public input, .onglets input { position: absolute; opacity: 0; pointer-events: none }
+.choix-public span, .onglets span { display: block; padding: 10px 18px; border-radius: 99px; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s }
+:is(.choix-public, .onglets) input:checked + span { background: var(--encre); color: #fff }
+:is(.choix-public, .onglets) input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 2px }
+.volet h3 { margin-block: 20px 12px }
+.volet.pro, #pour:has([value="pro"]:checked) .volet.moi { display: none }
+#pour:has([value="pro"]:checked) .volet.pro { display: block }
+.atouts { display: grid; gap: 10px }
+.atouts li { padding: 18px 20px }
+.atouts p { color: var(--encre2); margin-block-start: 4px }
+.schema { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-block: 28px 12px; isolation: isolate }
+.schema li { display: grid; justify-items: center; gap: 10px; text-align: center; font-size: 14px; line-height: 18px; font-weight: 600 }
+.noeud { display: flex; align-items: center; justify-content: center; gap: 6px; width: 76px; height: 76px; border-radius: 24px; background: #fff; box-shadow: 0 8px 22px rgba(15, 36, 56, .12) }
+.noeud i { display: grid } .noeud .airbnb { color: #FF385C } .noeud .booking { color: #003B95 }
+.noeud img { border-radius: 12px }
+.nous .noeud { background: var(--bleu); box-shadow: 0 0 0 6px rgba(22, 96, 169, .14), 0 8px 22px rgba(22, 96, 169, .3); animation: pouls 2.4s ease-in-out infinite }
+.noeud.pret { color: #fff; background: #1F9D63; border-radius: 50% }
+/* Les pointilles qui relient les trois : ils avancent, comme une information qui passe. */
+.schema::before { content: ""; position: absolute; z-index: -1; inset-inline: 16%; inset-block-start: 36px; height: 4px; background: radial-gradient(circle, var(--bleu) 2px, transparent 2.5px) 0 50% / 14px 4px repeat-x; animation: passe 1s linear infinite }
+@keyframes passe { to { background-position: 14px 50% } }
+[dir=rtl] .schema::before { animation-direction: reverse }
+@keyframes pouls { 50% { box-shadow: 0 0 0 12px rgba(22, 96, 169, .08), 0 8px 22px rgba(22, 96, 169, .3) } }
+
+/* TROIS GESTES : un telephone en relief, l'ecran change avec le defilement. */
+.demo { margin-block-start: 24px }
+.colle { display: grid; gap: 16px; perspective: 1100px }
+.tel-cadre { display: grid; place-items: center; min-height: 0 }
+.tel { position: relative; height: 480px; aspect-ratio: 10 / 18.4; transform-style: preserve-3d; will-change: transform }
+/* Un iPhone 14 Pro : tranche en titane, ilot en haut, barre d'etat, trait d'accueil en bas. */
+.tel-cadre { animation: flotte 6s ease-in-out infinite alternate }
+@keyframes flotte { to { transform: translateY(-8px) } }
+.tel::before, .tel::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #3A3F47 }
+.tel::before { inset-inline-start: -3px; inset-block-start: 22%; height: 9%; box-shadow: 0 calc(100% + 10px) #3A3F47 }
+.tel::after { inset-inline-end: -3px; inset-block-start: 28%; height: 14% }
+.vitre { position: absolute; inset: 0; border: 10px solid #16191E; outline: 2px solid #5B616B; outline-offset: -1px; border-radius: 13% / 7%; background: #F4F6F9; overflow: hidden; box-shadow: 0 34px 60px rgba(15, 36, 56, .3) }
+.vitre::before { content: ""; position: absolute; z-index: 3; inset-block-start: 9px; inset-inline-start: 34%; width: 32%; height: 24px; border-radius: 99px; background: #000 }
+.vitre::after { content: ""; position: absolute; z-index: 3; inset-block-end: 7px; inset-inline-start: 32%; width: 36%; height: 5px; border-radius: 9px; background: rgba(15, 36, 56, .75) }
+.barre-tel { position: absolute; z-index: 2; inset: 0 0 auto; height: 42px; display: flex; align-items: center; justify-content: space-between; padding-inline: 9% 8%; font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--encre) }
+.barre-tel i { width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; background: linear-gradient(currentColor, currentColor) 1.5px 50% / 70% 6px no-repeat; opacity: .85 }
+.vue { position: absolute; inset: 42px 0 0; opacity: 0; transform: scale(.96) translateY(12px); transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1) }
+/* Le reflet passe sur la vitre a chaque changement d'ecran. */
+.reflet { position: absolute; z-index: 4; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .5) 50%, transparent 60%) no-repeat; background-size: 250% 100%; background-position: 130% 0 }
+.demo[data-pas="0"] .reflet { animation: reflet 1.1s }
+.demo[data-pas="1"] .reflet { animation: reflet1 1.1s }
+.demo[data-pas="2"] .reflet { animation: reflet2 1.1s }
+@keyframes reflet { to { background-position: -30% 0 } } @keyframes reflet1 { to { background-position: -30% 0 } } @keyframes reflet2 { to { background-position: -30% 0 } }
+/* Un doigt qui touche l'ecran : la capture devient un geste. */
+.touche { position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(22, 96, 169, .28); border: 2px solid rgba(22, 96, 169, .7); opacity: 0; pointer-events: none }
+.demo[data-pas="0"] .touche { animation: touche 3.2s ease-in-out infinite }
+@keyframes touche { 0% { inset-block-start: 30%; inset-inline-start: 28%; opacity: 0; transform: scale(1.3) } 12%, 30% { inset-block-start: 30%; inset-inline-start: 28%; opacity: 1; transform: scale(.8) } 42% { opacity: 0 } 55% { inset-block-start: 48%; inset-inline-start: 22%; opacity: 0; transform: scale(1.3) } 67%, 85% { inset-block-start: 48%; inset-inline-start: 22%; opacity: 1; transform: scale(.8) } 100% { inset-block-start: 48%; inset-inline-start: 22%; opacity: 0 } }
+.vue img { width: 100%; height: 100%; object-fit: cover; object-position: top }
+.vue.trajet { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px }
+.vue.trajet .plan { border-radius: 16px; width: 100% }
+.etat #reste { color: var(--encre2); min-height: 24px }
+.demo[data-pas="0"] .vue:nth-child(2), .demo[data-pas="1"] .vue:nth-child(3), .demo[data-pas="2"] .vue:nth-child(4) { opacity: 1; transform: none }
+.puce { position: absolute; padding: 8px 14px; border-radius: 99px; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateZ(40px) scale(.85); transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1) }
+.p0 { inset-block-start: 20%; inset-inline-end: -22% }
+.p1 { inset-block-start: 52%; inset-inline-start: -24% }
+.p2 { inset-block-start: 26%; inset-inline-start: -24% }
+.demo[data-pas="0"] :is(.p0, .p1), .demo[data-pas="1"] .p2 { opacity: 1; transform: translateZ(80px) }
+.pas { display: grid; gap: 10px }
+.pas li { padding: 16px 20px }
+.pas p { color: var(--encre2); margin-block-start: 4px }
+.js:not(.calme) .demo { height: 220svh }
+.js:not(.calme) .colle { position: sticky; inset-block-start: 68px; height: calc(100svh - 160px); grid-template-rows: minmax(0, 1fr) auto }
+.js:not(.calme) .tel { height: min(100%, 560px) }
+.js:not(.calme) .pas li { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s }
+.js:not(.calme) :is(.demo[data-pas="0"] .pas li:nth-child(1), .demo[data-pas="1"] .pas li:nth-child(2), .demo[data-pas="2"] .pas li:nth-child(3)) { opacity: 1; transform: none }
+#etapes .note { margin-block-start: 12px }
+
+/* AVANT / APRES */
+.onglets { overflow-x: auto; scrollbar-width: none }
+.onglets span { padding: 9px 13px; font-size: 14px }
+.compare { display: none; position: relative; margin-block-start: 12px; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: #E9EDF2; --p: 55%; box-shadow: 0 18px 40px rgba(15, 36, 56, .16) }
+.pieces:has([value="0"]:checked) .c0, .pieces:has([value="1"]:checked) .c1, .pieces:has([value="2"]:checked) .c2, .pieces:has([value="3"]:checked) .c3 { display: block }
+.compare img { width: 100%; height: 100%; object-fit: cover }
+.dessus { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0) }
+.poignee { position: absolute; inset-block: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 36, 56, .15) }
+.poignee::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(15, 36, 56, .3), inset 0 0 0 14px #fff, inset 0 0 0 16px var(--bleu) }
+.etiq { position: absolute; bottom: 12px; padding: 5px 12px; border-radius: 99px; font-size: 13px; line-height: 18px; font-weight: 600 }
+.etiq.a { left: 12px }
+.etiq.b { right: 12px }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y }
+.compare:has(input:focus-visible) { outline: 3px solid var(--encre); outline-offset: 3px }
+#avant .note { margin-block-start: 12px }
+
+/* PRIX */
+.menages { display: grid; gap: 10px; margin-block-start: 20px }
+.menages > div { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; padding: 20px }
+.menages dt { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.4px }
+.menages .prix { font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -.8px; color: var(--bleu); font-variant-numeric: tabular-nums }
+.detail { grid-column: 1 / -1; color: var(--encre2); margin-block-start: 6px }
+#prix h3 { margin-block: 28px 10px }
+.jardin { padding: 4px 20px }
+.jardin > div { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; padding-block: 14px }
+.jardin > div + div { border-block-start: 1px solid var(--bord) }
+.jardin dt { font-weight: 600 }
+.jardin .prix { font-weight: 600; font-variant-numeric: tabular-nums }
+.jardin .detail { margin-block-start: 2px }
+.carnet { margin-block: 12px; padding: 16px 20px }
+
+/* LANGUES */
+.messages { margin-block-start: 20px; display: grid; gap: 10px; padding: 16px }
+.message { max-width: 300px }
+.message.fin { justify-self: end }
+.message.fin .note { text-align: end }
+.bulle { background: #fff; border-radius: 18px; padding: 10px 14px; margin-block: 4px; width: fit-content }
+.message.fin .bulle { margin-inline-start: auto; background: var(--bleu); color: #fff }
+[dir="rtl"] .message.fin .bulle[dir="ltr"], [dir="ltr"] .message.fin .bulle[dir="rtl"] { margin-inline: 0 auto }
+html[dir="ltr"] .message.debut .bulle, html[dir="rtl"] .message.fin .bulle { border-bottom-left-radius: 5px }
+html[dir="ltr"] .message.fin .bulle, html[dir="rtl"] .message.debut .bulle { border-bottom-right-radius: 5px }
+[lang="ar"].bulle { font-family: Plex, var(--police); font-size: 18px; line-height: 27px }
+
+/* LE METIER */
+.nuit { background: var(--nuit); color: #fff; border-radius: 28px; padding: 28px 22px; box-shadow: 0 20px 44px rgba(11, 47, 85, .3) }
+.nuit p { font-size: 18px; line-height: 28px; margin-block-start: 14px }
+.nuit :focus-visible { outline-color: #fff }
+
+/* AVIS : seulement sur le brouillon, et dit comme tel. */
+.exemple { margin-block: 12px; padding: 10px 14px; border: 1px dashed #9A6B00; border-radius: 12px; background: #FFF6DA; color: #5C4000; font-size: 14px; line-height: 20px }
+.avis { display: grid; gap: 10px }
+.avis li { padding: 18px 20px }
+.avis .note { margin-block-start: 8px }
+
+.faq { margin-block-start: 20px; padding: 4px 20px }
+details + details { border-block-start: 1px solid var(--bord) }
+summary { position: relative; display: flex; align-items: center; min-height: 56px; padding-block: 16px; padding-inline-end: 32px; font-size: 17px; line-height: 24px; font-weight: 600; cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::before, summary::after { content: ""; position: absolute; inset-inline-end: 2px; inset-block-start: calc(50% - 1px); width: 14px; height: 2px; background: var(--encre2); transition: transform .2s }
+summary::after { transform: rotate(90deg) }
+[open] summary::after { transform: none }
+details p { color: var(--encre2); padding-block-end: 18px }
+
+/* LA FIN : le trait arrive au bout du manche. C'etait un balai. */
+.final { text-align: center; padding-block-end: 120px }
+.balai { height: 300px; width: auto; margin-inline: auto; transform-origin: 50% 0 }
+.arrive .balai { animation: balaie 1.5s ease-in-out 2, berce 5s ease-in-out 3s infinite }
+@keyframes balaie { 25% { transform: rotate(7deg) } 75% { transform: rotate(-7deg) } }
+@keyframes berce { 50% { transform: rotate(2.2deg) } }
+.final h2 { margin-block-start: 20px }
+.final .chapo { margin-block: 8px 20px }
+.final .magasins { max-width: 380px; margin-inline: auto; justify-content: center }
+.final .note { margin-block-start: 12px }
+
+footer .cadre { padding-block: 24px 110px }
+footer p { color: var(--encre2) }
+footer nav { display: flex; flex-wrap: wrap; column-gap: 24px; margin-block-start: 8px }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px }
+
+.barre { position: fixed; inset-inline: 8px; inset-block-end: calc(8px + env(safe-area-inset-bottom)); padding: 8px; border-radius: 24px; z-index: 4; transform: translateY(160%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); visibility: hidden }
+.barre.visible { transform: none; visibility: visible }
+
+
+/* NOTRE HISTOIRE */
+.recit section { padding-block: 104px 48px }
+.recit h1 { font-size: 34px; line-height: 39px; font-weight: 700; letter-spacing: -1.1px; color: var(--encre); text-wrap: balance; margin-block-end: 24px }
+.recit article { padding: 22px; margin-block-end: 12px }
+.recit article h2 { font-size: 20px; line-height: 26px; letter-spacing: -.4px; color: var(--bleu) }
+.recit article p { margin-block-start: 8px; font-size: 17px; line-height: 27px }
+.recit .magasins { margin-block: 24px 8px }
+
+[lang="ar"]:root { --police: Plex, system-ui, sans-serif }
+[lang="ar"] body { font-size: 18px; line-height: 28px }
+[lang="ar"] :is(h1, h2, h3, h4, .h3, dt, .bouton, .prix, .titre) { letter-spacing: 0 }
+[lang="ar"] .titre { font-size: 36px; line-height: 54px }
+[lang="ar"] h2 { font-size: 28px; line-height: 42px }
+[lang="ar"] .recit h1 { font-size: 32px; line-height: 48px }
+[lang="ar"] :is(h3, .h3, .menages dt) { font-size: 21px; line-height: 32px }
+[lang="ar"] .chapo { font-size: 18px; line-height: 29px }
+[lang="ar"] .note { font-size: 15px; line-height: 24px }
+[lang="ar"] summary { font-size: 18px; line-height: 28px }
+[lang="ar"] .bulle:not([lang="ar"]) { font-family: Inter, system-ui, sans-serif }
+
+@media (min-width: 900px) {
+  :root { --section: 104px }
+  body { font-size: 17px; line-height: 26px }
+  .cadre { max-width: 1040px; padding-inline: 32px }
+  h2 { font-size: 46px; line-height: 50px; letter-spacing: -1.6px }
+  .menu { display: flex; gap: 8px; margin-inline-end: 8px }
+  .menu a { padding-inline: 12px }
+  .barre-haut { padding-inline: 16px 8px }
+  .scene { align-items: center; padding-inline: max(32px, calc((100vw - 1040px) / 2 + 32px)) }
+  .mots { padding: 32px 30px 24px; max-width: 540px }
+  h1 { font-size: 16px }
+  .titre { font-size: 62px; line-height: 64px; letter-spacing: -2.6px; margin-block: 10px 16px }
+  .chapo { font-size: 19px; line-height: 28px }
+  .pret .defiler { inset-block-start: auto; inset-block-end: 28px }
+  .atouts { grid-template-columns: repeat(3, 1fr); gap: 16px }
+  .schema { max-width: 720px; gap: 24px; margin-block-start: 40px }
+  .schema li { font-size: 17px }
+  .js:not(.calme) .colle { height: calc(100svh - 100px) }
+  .js:not(.calme) .colle, .colle { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-items: center; gap: 48px }
+  .tel-cadre { order: 2; height: 100% }
+  .js:not(.calme) .tel { height: min(86%, 640px) }
+  .js:not(.calme) .pas li, .pas li { grid-area: auto; padding: 22px 26px }
+  .js:not(.calme) .pas li { opacity: .4; transform: none }
+  .puce { font-size: 16px; padding: 10px 18px }
+  .compare { max-width: 880px }
+  .menages { grid-template-columns: 1fr 1fr; gap: 16px }
+  .menages > div { padding: 28px }
+  .jardin, .carnet, .faq { max-width: 720px }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center }
+  .nuit { padding: 56px 48px }
+  .nuit p { font-size: 22px; line-height: 34px; max-width: 30em }
+  .avis { grid-template-columns: repeat(3, 1fr); gap: 16px }
+  .balai { height: 420px }
+  .barre { display: none }
+  footer .cadre { padding-block-end: 40px }
+  .recit .cadre { max-width: 720px }
+  .recit h1 { font-size: 54px; line-height: 58px; letter-spacing: -2px }
+  [lang="ar"] .titre { font-size: 56px; line-height: 84px }
+  [lang="ar"] h2 { font-size: 40px; line-height: 60px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+.atouts { display: grid; gap: 10px; margin-block-start: 20px }
+.atouts li { padding: 16px 20px }
+.atouts li p + p { color: var(--encre2); margin-block-start: 4px }
+@media (min-width: 900px) { .atouts { grid-template-columns: repeat(3, 1fr); gap: 16px } }
+html, body { overflow-x: clip }
